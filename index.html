@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanMaster | Reinigung Berlin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0c10;
+      color: #eef2ff;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    .header {
+      background: rgba(10, 12, 16, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #2ecc7133;
+    }
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      text-decoration: none;
+      color: #fff;
+    }
+    .logo span { color: #2ecc71; }
+    .nav { display: flex; gap: 32px; }
+    .nav a { text-decoration: none; color: #cbd5e1; font-weight: 500; transition: 0.2s; }
+    .nav a:hover { color: #2ecc71; }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 28px;
+      color: white;
+      cursor: pointer;
+    }
+    .hero {
+      padding: 100px 0;
+      background: radial-gradient(circle at 20% 30%, #0f172a, #020617);
+    }
+    .hero-flex {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    .hero-content { flex: 1; }
+    .hero-content h1 { font-size: 56px; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+    .gradient-text { background: linear-gradient(135deg, #2ecc71, #27ae60); background-clip: text; -webkit-background-clip: text; color: transparent; }
+    .hero-content p { font-size: 18px; color: #94a3b8; margin-bottom: 32px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: #2ecc71; color: #0a0c10; }
+    .btn-primary:hover { background: #27ae60; transform: translateY(-3px); }
+    .btn-outline { background: transparent; border: 1px solid #2ecc71; color: #2ecc71; }
+    .btn-outline:hover { background: #2ecc71; color: #0a0c10; }
+    .hero-image { flex: 1; }
+    .hero-image img { width: 100%; border-radius: 28px; box-shadow: 0 20px 30px -10px black; }
+    .services, .prices, .areas, .contact { padding: 80px 0; text-align: center; }
+    h2 { font-size: 36px; margin-bottom: 48px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+    }
+    .service-card {
+      background: #1e293b;
+      padding: 32px;
+      border-radius: 28px;
+      transition: 0.2s;
+      border: 1px solid #334155;
+    }
+    .service-card:hover { transform: translateY(-6px); border-color: #2ecc71; }
+    .service-card i { font-size: 48px; color: #2ecc71; margin-bottom: 16px; }
+    .price-tag {
+      display: inline-block;
+      background: #2ecc71;
+      color: #0a0c10;
+      padding: 6px 16px;
+      border-radius: 40px;
+      margin-top: 16px;
+      font-weight: 700;
+    }
+    .price-list {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #1e293b;
+      border-radius: 28px;
+      padding: 24px;
+    }
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #334155;
+    }
+    /* РАЙОНЫ – КНОПКИ */
+    .areas-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .area-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 60px;
+      padding: 10px 28px;
+      font-weight: 600;
+      color: #e2e8f0;
+      transition: 0.2s;
+      cursor: default;
+    }
+    .area-card:hover {
+      background: #2ecc71;
+      border-color: #2ecc71;
+      color: #0a0c10;
+      transform: translateY(-2px);
+    }
+    .areas-note {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .contact-flex {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      background: #1e293b;
+      border-radius: 32px;
+      padding: 40px;
+    }
+    .contact-info { flex: 1; text-align: left; }
+    .contact-info p { margin-bottom: 18px; line-height: 1.6; }
+    .contact-info a {
+      color: #e2e8f0;
+      text-decoration: none;
+    }
+    .contact-info a:hover {
+      color: #2ecc71;
+    }
+    .contact-form { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+    .contact-form input, .contact-form select, .contact-form textarea {
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 14px;
+      border-radius: 40px;
+      color: white;
+      font-size: 16px;
+    }
+    .footer {
+      background: #030712;
+      text-align: center;
+      padding: 40px;
+      margin-top: 40px;
+    }
+    .footer a { color: #2ecc71; text-decoration: none; }
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .mobile-menu-btn { display: block; }
+      .hero-content h1 { font-size: 36px; }
+      .hero-flex { flex-direction: column; text-align: center; }
+      .contact-flex { flex-direction: column; }
+      .areas-grid { gap: 12px; }
+      .area-card { padding: 6px 18px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-flex">
+    <a href="#" class="logo">🧼 CLEAN<span>MASTER</span></a>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#services">Leistungen</a>
+      <a href="#prices">Preise</a>
+      <a href="#areas">Bezirke</a>
+      <a href="#contact">Kontakt</a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="container hero-flex">
+    <div class="hero-content">
+      <h1>Blitzsauber <span class="gradient-text">in ganz Berlin</span></h1>
+      <p>Zuverlässige Reinigung für Wohnungen, Büros & mehr. Schnell, professionell, fair.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">🧽 Jetzt Angebot holen</a>
+        <a href="#services" class="btn btn-outline">Leistungen ansehen</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.pexels.com/photos/4107283/pexels-photo-4107283.jpeg?w=700&h=500&fit=crop" alt="Reinigungskraft">
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="container">
+    <h2>Unsere Leistungen</h2>
+    <div class="services-grid">
+      <div class="service-card"><i class="fas fa-home"></i><h3>Wohnungsreinigung</h3><p>Gründlich, mit eigenen Mitteln oder Ihren</p><span class="price-tag">ab 25€/h</span></div>
+      <div class="service-card"><i class="fas fa-building"></i><h3>Büroreinigung</h3><p>Nach Feierabend – störungsfrei</p><span class="price-tag">ab 22€/h</span></div>
+      <div class="service-card"><i class="fas fa-couch"></i><h3>Polsterreinigung</h3><p>Sofas, Teppiche, Matratzen</p><span class="price-tag">ab 45€</span></div>
+      <div class="service-card"><i class="fas fa-wind"></i><h3>Fensterputzen</h3><p>Innen + außen, auch Hochhäuser</p><span class="price-tag">ab 35€</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="prices" class="prices">
+  <div class="container">
+    <h2>Beispielpreise (Privat)</h2>
+    <div class="price-list">
+      <div class="price-item"><span>🧹 Grundreinigung (bis 70m²)</span><span>ab 79€</span></div>
+      <div class="price-item"><span>✨ Entrümpelung (klein)</span><span>ab 99€</span></div>
+      <div class="price-item"><span>🧼 Umzugsreinigung</span><span>ab 149€</span></div>
+      <div class="price-item"><span>🏢 Büroreinigung (50m²)</span><span>ab 89€</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="areas" class="areas">
+  <div class="container">
+    <h2>Unsere Bezirke in Berlin</h2>
+    <div class="areas-grid">
+      <div class="area-card">Mitte</div>
+      <div class="area-card">Prenzlauer Berg</div>
+      <div class="area-card">Friedrichshain</div>
+      <div class="area-card">Kreuzberg</div>
+      <div class="area-card">Neukölln</div>
+      <div class="area-card">Charlottenburg</div>
+      <div class="area-card">Schöneberg</div>
+      <div class="area-card">Steglitz</div>
+    </div>
+    <p class="areas-note">Weitere Bezirke nach Absprache – einfach anfragen!</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container contact-flex">
+    <div class="contact-info">
+      <h3>📞 Kontakt & Anfahrt</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Reinigungsstraße 7, 10115 Berlin</p>
+      <p><i class="fas fa-phone"></i> <a href="tel:+4915782028548">+49 1578 2028548</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:nikitalay67@gmail.com">nikitalay67@gmail.com</a></p>
+      <p><i class="fas fa-clock"></i> Mo–Sa 8:00 – 20:00 · Notruf 24/7</p>
+    </div>
+    <form id="contactForm" class="contact-form">
+      <input type="text" id="cleanName" placeholder="Ihr Name" required>
+      <input type="tel" id="cleanPhone" placeholder="Telefon" required>
+      <select id="cleanService" required>
+        <option value="">Leistung wählen</option>
+        <option>Wohnungsreinigung</option>
+        <option>Büroreinigung</option>
+        <option>Polsterreinigung</option>
+        <option>Fensterputzen</option>
+      </select>
+      <textarea id="cleanMessage" rows="3" placeholder="Adresse, Wünsche, Quadratmeter..."></textarea>
+      <button type="submit" class="btn btn-primary">Kostenloses Angebot anfordern</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>🧼 CleanMaster – erstellt von <strong>Nikita Pykhtin (15) aus Würzburg</strong> · <a href="mailto:nikitalay67@gmail.com">nikitalay67@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const nav = document.querySelector('.nav');
+  if (mobileBtn && nav) {
+    mobileBtn.addEventListener('click', () => {
+      if (nav.style.display === 'flex') nav.style.display = 'none';
+      else {
+        nav.style.display = 'flex';
+        nav.style.flexDirection = 'column';
+        nav.style.position = 'absolute';
+        nav.style.top = '70px';
+        nav.style.left = '0';
+        nav.style.width = '100%';
+        nav.style.backgroundColor = '#0a0c10';
+        nav.style.padding = '20px';
+        nav.style.gap = '16px';
+        nav.style.zIndex = '1000';
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        nav.style.display = 'flex';
+        nav.style.position = 'static';
+        nav.style.flexDirection = 'row';
+        nav.style.padding = '0';
+        nav.style.backgroundColor = 'transparent';
+      } else if (nav.style.display !== 'flex') nav.style.display = 'none';
+    });
+  }
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cleanName').value;
+      const phone = document.getElementById('cleanPhone').value;
+      const service = document.getElementById('cleanService').value;
+      const message = document.getElementById('cleanMessage').value;
+      alert(`✅ Angebot angefragt!\n\nName: ${name}\nTel: ${phone}\nLeistung: ${service}\nNachricht: ${message || '-'}\n\nWir melden uns in 24h.`);
+      contactForm.reset();
+    });
+  }
+</script>
+</body>
+</html>
